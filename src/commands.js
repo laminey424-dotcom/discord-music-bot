@@ -88,7 +88,8 @@ async function enqueue(interaction) {
 
   let track = CHIME;
   if (interaction.commandName === 'play') {
-    const url = interaction.options.getString('url', true).trim();
+    const url = (interaction.options.getString('url') || interaction.options.getString('song') || '').trim();
+if (!url) return ephemeral(interaction, 'Use /play with a direct audio link.');
     if (!isHttpUrl(url)) return ephemeral(interaction, 'That is not a link I can play. Use a direct http or https link to an audio file or stream.');
     track = trackFromUrl(url);
   } else if (interaction.commandName === 'radio') {
